@@ -53,12 +53,12 @@ const TEXTE = {
   berge:    ["Im Herbst zog es uns in die Berge.", "Paul hatte die beste Aussicht."],
   advent:   ["Vierundzwanzig kleine Überraschungen für Paul.", "Und in jeder steckt so viel Liebe von dir."],
   baby:     ["Das Zimmer ist gestrichen und der Trofast eingeräumt.", "Jetzt fehlt nur noch Bärli."],
-  fest:     ["Heute feiern wir Weihnachten.", "Noch zu dritt und doch schon zu viert."],
+  fest:     ["Heute feiern wir Weihnachten.", "Mit Eieroma, Eieropa und Holly. Und mit Bärli im Bauch."],
   schluss:  ["Ich bin sehr froh, dich an meiner Seite zu wissen und alle Abenteuer mit dir gemeinsam erleben zu dürfen.", "Frohe Weihnachten!"]
 };
 /* =========================================== */
 
-const INK="#2B2B2B",RED="#D63A32",GR="#8A857F";
+const INK="#2B2B2B",RED="#D63A32",GR="#8A857F",BR="#7A4E2D",FX="#C0622B";
 const cv=document.getElementById("c"),X=cv.getContext("2d");
 const ruhig=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let M=[1,0,0,1,0,0],stack=[],idx=0,N=0,rev=1,free=false,dry=false,boil=0,sc=1,ox=0,oy=0,dpr=1,korn;
@@ -117,17 +117,31 @@ function frau(o){const b=o.bauch||0;push(o.x,o.y-(o.j||0),(o.d||1)*(o.s||1),o.r|
   const k=curve([[0,-79],[3,-70],[6+20*b,-57],[8+20*b,-46],[13+5*b,-30],[0,-27],[-14,-30],[-8,-52],[-2,-70],[0,-79]]);erase(k);stroke(k);
   arm(1,-74,o.b||(b>.3?[9+18*b,-55]:[17,-48]),b>.3&&!o.b?-4:3);
   kopf(0,-92,13,o);const w=o.wind||0,f=sin((o.wt||0)*9)*4*w;
-  if(w){C([4,-105,-8,-106,-18,-100+f,-32,-101-f,-46,-94+f]);C([-6,-104,-16,-95,-28,-93+f,-42,-86-f]);C([-10,-100,-15,-89,-26,-84+f,-37,-79+f])}
+  if(o.kurz){const ha=curve([[-14,-86],[-16,-97],[-9,-107],[1,-110],[11,-106],[16,-96],[14,-87]]);stroke(ha,{c:BR,w:2.8});C([-13,-91,-9,-101,2,-101,10,-103,13,-92],{c:BR,w:2.4});hatch([[-15,-94],[-9,-106],[1,-109],[11,-105],[15,-94],[9,-102],[0,-100],[-9,-100]],2.8,-1,{c:BR,w:1.8})}
+  else if(w){C([4,-105,-8,-106,-18,-100+f,-32,-101-f,-46,-94+f]);C([-6,-104,-16,-95,-28,-93+f,-42,-86-f]);C([-10,-100,-15,-89,-26,-84+f,-37,-79+f])}
   else{C([2,-106,-9,-104,-14,-94,-13,-80,-17,-70]);C([-3,-105,-12,-97,-11,-84,-13,-72]);C([2,-106,11,-102,14,-93,13,-81,16,-73])}
-  C([-10,-99,0,-101,9,-99],{w:1.6});
+  if(!o.kurz)C([-10,-99,0,-101,9,-99],{w:1.6});
   if(o.schal)schal(-79);const h=W(4+13*b,-49);pop();return h}
 function paul(o){push(o.x,o.y-(o.j||0),(o.d||1)*(o.s||1),o.r||0,o.s||1);
   if(!o.sitz)beine(19,o.ph||0,o.w||0,7);C([0,-41,0,-30,0,-19]);arm(0,-36,o.a||[-13,-25],2);arm(0,-36,o.b||[13,-25],2);
   kopf(0,-51,10.5,{l:1.5,...o});C([-3,-61,-3,-68,3,-69]);C([1,-61,3,-66,8,-66]);if(o.schal){C([-6,-40,0,-37,6,-40],{c:RED,w:3});L([3,-38,6,-28],{c:RED,w:2.4})}pop()}
+function opa(o){push(o.x,o.y-(o.j||0),o.d||1,o.r||0,1);beine(38,o.ph||0,o.w||0,11);
+  arm(-9,-72,o.a||[-25,-46]);const k=curve([[0,-84],[13,-76],[22,-57],[17,-40],[0,-35],[-17,-40],[-22,-57],[-13,-76]],true);erase(k);stroke(k,{w:2.5});arm(9,-72,o.b||[26,-46]);
+  C([-17,-43,0,-38,17,-43],{w:1.5});dot(0,-68,1.4);dot(1,-59,1.4);dot(1,-50,1.4);
+  kopf(0,-97,15,o);for(const q of[-1,1]){L([q*14,-101,q*19,-103]);L([q*15,-97,q*20,-98]);L([q*14,-93,q*19,-92])}C([-6,-109,0,-111,5,-109],{w:1.2,a:.5});L([-5,-104,0,-105],{w:1.6});L([5,-105,10,-104],{w:1.6});pop()}
+function hund(o){push(o.x,o.y-(o.j||0),1.18);const w=o.wedel||0,f={c:FX,w:2},ph=o.ph||0,a=o.w||0;
+  erase(ell(-25,-39,22,18));erase(ell(3,-19,25,20));
+  [-14,-9,12,17].forEach((x,i)=>{const z=sin(ph+(i%2?PI:0)+(i>1?1:0))*7*a;L([x,-15,x+z,0,x+z-3,0])});
+  const sw=curve([[19,-27],[28,-37+w],[40,-42+w],[36,-30+w],[23,-21]],true);erase(sw);stroke(sw,f);hatch([[19,-27],[28,-36+w],[33,-38+w],[30,-27+w],[23,-21]],3.4,-.6,{c:FX});
+  const k=curve([[-18,-25],[-8,-31],[8,-31],[20,-28],[21,-18],[12,-13],[-8,-12],[-18,-15]],true);erase(k);stroke(k);hatch([[-5,-30],[8,-30],[19,-27],[20,-19],[8,-17],[-3,-20]],3.4,-.8,{c:FX,w:1.8});
+  const h=curve([[-16,-43],[-24,-47],[-31,-42],[-41,-37],[-40,-32],[-30,-30],[-19,-30],[-14,-36]],true);erase(h);stroke(h);hatch([[-25,-46],[-16,-43],[-14,-36],[-20,-31],[-25,-35]],3,-.8,{c:FX,w:1.8});
+  for(const q of[[[-28,-44],[-29,-54],[-37,-49],[-31,-49.5],[-22,-46]],[[-20,-45],[-17,-55],[-25,-50.5],[-18.5,-50],[-12,-41]]]){erase(q);stroke(straight([...q,q[0]]),f);hatch(q,2.6,-.8,{c:FX,w:1.8})}
+  C([-14,-37,-11,-33,-6,-31]);C([-27,-30,-23,-25,-18,-22]);
+  L([-15,-30,-18,-24,-14,-25,-16,-19,-12,-21],{w:1.6});dot(-29,-38,1.7);dot(-41,-36,2.2);C([-37,-32,-33,-31,-29,-33],{w:1.5});if(o.oh)C([-36,-31,-36,-25,-32,-25,-32,-31],{c:RED,w:1.8});C([-19,-29,-16,-25,-10,-28],{c:RED,w:2.6});pop()}
 function kiste(x,y,w,h){const q=[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]];erase(q);stroke(straight(q));L([x+w*.4,y,x+w*.4,y+h*.35,x+w*.6,y+h*.35,x+w*.6,y],{w:1.5})}
 function boden(y=332){C([14,y+1,100,y-2,190,y+1,280,y-1,347,y]);L([40,y+5,150,y+3],{w:1.3,a:.6})}
 function schnee(t,n=22){free=true;for(let i=0;i<n;i++){const x=(i*73+11)%350+6*sin(t*.8+i),y=(i*97+t*20*(1+i%3*.25))%318;const q=wob([x,y],0);if(!dry){X.fillStyle=GR;X.globalAlpha=.55*rev;X.beginPath();X.arc(q[0],q[1],1.3+i%3*.5,0,7);X.fill();X.globalAlpha=1}}free=false}
-function baum(x,y,s,t,an){push(x,y,s);const q=[[0,-190],[-30,-135],[-15,-137],[-48,-85],[-27,-88],[-66,-26],[66,-26],[27,-88],[48,-85],[15,-137],[30,-135],[0,-190]];erase(q);stroke(straight(q));L([-7,-26,-7,0]);L([7,-26,7,0]);
+function baum(x,y,s,t,an,sy=s){push(x,y,s,0,sy);const q=[[0,-190],[-30,-135],[-15,-137],[-48,-85],[-27,-88],[-66,-26],[66,-26],[27,-88],[48,-85],[15,-137],[30,-135],[0,-190]];erase(q);stroke(straight(q));L([-7,-26,-7,0]);L([7,-26,7,0]);
   for(const a of[[-12,-150,9,-165],[-18,-142,12,-156],[-30,-98,18,-122],[-22,-92,30,-108],[-48,-40,20,-78],[-34,-34,36,-66],[-6,-32,46,-48]])L(a,{w:1.3,a:.7});
   const K=[[-5,-146],[12,-122],[-20,-104],[22,-94],[-4,-84],[-36,-46],[10,-54],[40,-36],[-12,-36]];
   K.forEach(([a,b],i)=>{const k=p(an,i*.16,i*.16+.4);if(k>.02){free=true;erase(ell(a,b,6*k));O(a,b,6*k,6*k,{c:RED,w:2});if(k>.9)hatch(ell(a,b,5.5),3.5,-.7);free=false}});
@@ -176,20 +190,23 @@ const SZ=[
   kiste(142,298,52,36);C([142,298,132,292,128,300]);C([194,298,204,292,208,300]);
   push(134,118,1,.06*sin(t*2)*(1-p(t,3,5.4)));L([-26,-24,26,-24,26,24,-26,24,-26,-24]);L([-14,-24,0,-38,14,-24],{w:1.4});pop();return[134,118,.95]}},
 
-{k:"wellness",d:5,alt:"Ein Paar entspannt mit geschlossenen Augen im warmen Whirlpool",z(t){
-  boden();L([52,232,64,328]);
-  const a=2*sin(t*1.3);
-  push(134,G-4+a);C([0,-84,-1,-70,-1,-50]);kopf(0,-98,14,{zu:t>1.8,l:2});L([-10,-108,-13,-115]);L([-4,-111,-5,-120]);L([3,-111,5,-121]);L([9,-108,14,-115]);pop();
-  push(222,G-4-a);C([0,-84,0,-70,0,-50]);kopf(0,-98,13,{zu:t>1.8,l:-2});const tw=curve([[-14,-104],[-13,-120],[0,-128],[14,-119],[13,-104],[0,-108]],true);erase(tw);stroke(tw);C([-9,-108,2,-116,8,-125],{w:1.5});pop();
-  C([134,G-78+a,156,G-66,178,G-70]);C([222,G-78-a,200,G-66,178,G-70]);
-  const u=[[62,262],[298,262],[286,330],[74,330]];erase(ell(180,266,120,13));erase(u);O(180,264,121,14);C([59,264,64,300,75,330]);C([301,264,296,300,285,330]);C([75,330,180,336,285,330]);
-  for(const x of[100,140,180,220,260])L([x,279,x+(180-x)*.07,331],{w:1.4,a:.7});
-  C([88,264,104,261,118,265,134,262],{w:1.4});C([206,266,222,262,238,266,256,262],{w:1.4});
-  const e=mix(92,262,p(t,1,4.4));push(e,262+1.5*sin(t*3));const du=curve([[-11,-4],[-3,-7],[1,-8],[1,-16],[8,-19],[13,-13],[10,-7],[9,1],[-3,3],[-10,1]],true);erase(du);stroke(du,{c:RED});hatch(du,4);dot(8,-14,1.2);L([13,-13,18,-12],{c:RED});pop();
-  free=true;for(let i=0;i<9;i++){const q=(t*.45+i*.37)%1;O(84+i*24,264-q*24,2.5+i%3,2.5+i%3,{w:1.3,a:(1-q)*.8*rev})}
-  for(let i=0;i<4;i++){const q=(t*.16+i*.27)%1,x=100+i*52,y=208-q*110;C([x,y,x+7*sin(t+i),y-12,x-6,y-24,x+5,y-36],{w:1.5,c:GR,a:sin(q*PI)*.8*rev})}free=false;
-  L([318,332,318,300,336,300,336,332],{w:1.8});C([327,300,322,291,327,284,332,291,327,300],{c:RED,w:1.8});
-  const r=p(t,2.4,4.6);return[180+4*sin(t),mix(196,120,r),mix(.5,1.5,r)]}},
+{k:"wellness",d:5,alt:"Ein Paar sitzt in Handtüchern in der Sauna, aus dem Ofen steigt ein Herz auf",z(t){
+  boden();L([16,331,16,92,344,92,344,331]);for(const y of[122,152,182,212,242])L([18,y,342,y+1],{w:1.2,a:.32});
+  const zu=t>2.8,a=1.2*sin(t*1.5),g=p(t,.9,1.7)-p(t,2.5,3.1);
+  O(48,138,13,13);const n=mix(-2.4,-.7,p(t,1.8,4));L([48,138,48+9*cos(n),138+9*sin(n)],{c:RED,w:2});dot(48,138,1.5);
+  erase([[34,279],[228,279],[228,290],[34,290]]);L([34,279,228,279,228,290,34,290,34,279]);for(const x of[42,220])L([x,290,x,331]);L([42,311,220,311],{w:1.6});
+  for(const x of[96,168]){L([x-6,284,x-8,306,x-8,329,x-13,330]);L([x+6,284,x+8,306,x+8,329,x+13,330])}
+  const hx=mix(26,34,g),hy=mix(-50,-66,g);
+  frau({x:96,y:320+a*.4,sitz:1,zu,l:2,a:[-17,-44],b:[17,-44]});
+  push(96,320+a*.4);const tw=curve([[-15,-95],[-14,-111],[-1,-121],[13,-112],[14,-96],[0,-100]],true);erase(tw);stroke(tw);C([-9,-101,2,-108,8,-117],{w:1.5});C([-2,-100,9,-104,12,-110],{w:1.4});C([-9,-66,0,-63,6,-66],{c:RED,w:2});pop();
+  mann({x:168,y:320-a*.4,sitz:1,zu,l:zu?1:4,a:[-17,-44],b:[hx,hy],vorn(){const h=[[-11,-54],[11,-54],[14,-26],[-14,-26],[-11,-54]];erase(h);stroke(straight(h));hatch(h,5.5,-.7,{w:1.5});
+    const ex=mix(66,106,g),ey=mix(-30,-92,g);L([hx,hy,ex,ey],{w:2});C([ex-2,ey-1,ex+1,ey+7,ex+9,ey+7,ex+12,ey-1,ex-2,ey-1])}});
+  const e=[[226,304],[254,304],[250,331],[230,331],[226,304]];erase(e);stroke(straight(e));L([227,313,253,313],{w:1.5});C([226,304,230,288,250,288,254,304],{w:1.6});
+  const of=[[268,262],[326,262],[326,331],[268,331],[268,262]];erase(of);stroke(straight(of),{w:2.6});L([276,274,318,274,318,322,276,322,276,274],{w:1.7});
+  for(const[x,y,q]of[[276,256,8],[291,254,9],[307,255,8],[320,257,7],[284,244,8],[300,242,9],[313,246,7]]){erase(ell(x,y,q,q*.75));O(x,y,q,q*.75,{w:1.9})}
+  free=true;if(t>1.6&&t<2.6)for(let i=0;i<5;i++){const q=((t-1.6)*2.2+i*.2)%1;L([282+i*4,236+q*10-6,282+i*4,240+q*10-6],{w:1.6,a:1-q})}
+  const da=p(t,1.8,2.6);if(da>0)for(let i=0;i<6;i++){const q=(t*.22+i*.17)%1,x=300-q*(30+i*34)+8*sin(t+i),y=232-q*118;C([x,y,x+8*sin(t+i),y-12,x-7,y-25,x+6,y-38],{w:1.8,c:GR,a:sin(q*PI)*.85*da*rev})}free=false;
+  const k=p(t,2.3,4.4);return[mix(297,196+4*sin(t),k),mix(299,140,k),mix(.85,1.6,k)]}},
 
 {k:"herz",d:5.4,alt:"Ein Herz fliegt in den Bauch der Frau, Mann und Sohn hüpfen vor Freude",z(t){
   boden();const f=t>2.7,j=q=>f?abs(sin((t-2.7)*5.2+q))*22*(1-p(t,4.4,5.3)):0,hoch=p(t,2.6,2.9);
@@ -277,14 +294,20 @@ const SZ=[
   if(ki>.2){free=true;for(const a of[-.5,0,.5])L([h[0]+22*cos(a),h[1]+22*sin(a),h[0]+29*cos(a),h[1]+29*sin(a)],{c:RED,w:1.8,a:ki});free=false}
   return[h[0],h[1],.74*(1+.15*ki)]}},
 
-{k:"fest",d:5.4,alt:"Die Familie steht vor dem leuchtenden Weihnachtsbaum",z(t){
-  boden();baum(268,G,1.12,t,t-1.6);
-  for(const[x,y,w,h,r]of[[196,G,30,24,0],[228,G,22,32,1],[312,G,34,22,1]]){const q=[[x-w/2,y],[x-w/2,y-h],[x+w/2,y-h],[x+w/2,y],[x-w/2,y]];erase(q);stroke(straight(q));if(r)hatch(q,6);L([x,y,x,y-h],{c:RED,w:2.4});C([x,y-h,x-10,y-h-9,x-10,y-h-1,x,y-h,x+10,y-h-9,x+10,y-h-1,x,y-h],{c:RED,w:1.8})}
-  const w=.03*sin(t*2.2)*p(t,2.8,3.4),st=p(t,3.2,3.7),j=t>3.5?abs(sin((t-3.5)*6))*12*(1-p(t,4.5,5.2)):0;
-  mann({x:44,y:G,r:w,a:[-17,-48],b:[31,-44],l:4,schal:1});
-  const h=frau({x:128,y:G,r:w,bauch:1,a:[-22,-46],l:3,schal:1,zu:t>4.6});
-  paul({x:90,y:G,j,a:[-14,-43+j*.6],b:[15,-45+j*.6],oh:st>.5,schal:1,l:2.5});
-  schnee(t,26);return[h[0],h[1],.76]}},
+{k:"fest",d:5.6,alt:"Die Familie feiert mit Eieroma, Eieropa und Hündin Holly am Weihnachtsbaum",z(t){
+  boden();baum(190,G,.86,t,t-2,1.12);
+  for(const[x,w,h,q]of[[141,20,20,0],[163,18,30,1]]){const k=[[x-w/2,G],[x-w/2,G-h],[x+w/2,G-h],[x+w/2,G],[x-w/2,G]];erase(k);stroke(straight(k));if(q)hatch(k,6);L([x,G,x,G-h],{c:RED,w:2.2});C([x,G-h,x-8,G-h-8,x-8,G-h-1,x,G-h,x+8,G-h-8,x+8,G-h-1,x,G-h],{c:RED,w:1.8})}
+  const w=.025*sin(t*2.2)*p(t,3.4,4),st=p(t,3.6,4),hu=(v,q=0)=>t>v?abs(sin((t-v)*6+q))*11*(1-p(t,4.8,5.5)):0,j=hu(3.8);
+  mann({x:24,y:G,r:w,a:[-13,-48],b:[24,-44],l:4,schal:1});
+  const h=frau({x:98,y:G,r:w,bauch:1,a:[-22,-46],l:3,schal:1,zu:t>5});
+  paul({x:61,y:G,j,a:[-14,-43+j*.6],b:[15,-45+j*.6],oh:st>.5,schal:1,l:2.5});
+  const e=1-p(t,.7,2.7),g=p(t,.7,.9)*(1-p(t,2.5,2.8)),wi=t>2.8?sin(t*9)*5*(1-p(t,4.6,5.4)):0;
+  opa({x:281+150*e,y:G,ph:-t*7,w:g,j:abs(sin(t*7))*2*g,a:[-27,mix(-46,-88,p(t,2.7,3))+wi],b:[21,-44],l:-4,oh:t>2.9&&t<4.6});
+  frau({x:325+150*e,y:G,kurz:1,ph:-t*7-1,w:g,l:-4,a:[-20,-46],b:[15,-46]});
+  push(340+150*e,G-46,.9);C([-9,3,-6,-9,6,-9,9,3],{w:1.7});for(const x of[-5,1,6]){const o=ell(x,2,3.6,4.8);erase(o);O(x,2,3.6,4.8,{w:1.5})}const kb=[[-11,4],[11,4],[8,16],[-8,16],[-11,4]];erase(kb);stroke(straight(kb));L([-9,10,9,10],{w:1.4});pop();
+  const eh=1-p(t,.6,2.3),gh=p(t,.6,.8)*(1-p(t,2.1,2.4));
+  hund({x:226+190*eh,y:G+3,ph:t*15,w:gh,j:abs(sin(t*11))*5*gh+hu(3.9,1)*.7,wedel:5*sin(t*12),oh:t>2.2});
+  return[h[0],h[1],.74]}},
 
 {k:"schluss",d:3.6,alt:"Die ganze Familie in einem großen roten Herz",z(t){
   const k=p(t,.5,2.2),b=1+.012*sin(t*2.4);push(180,178,b);
