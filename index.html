@@ -49,10 +49,10 @@ const TEXTE = {
   aufbau:   ["Auspacken, aufbauen, ankommen.", "Und Stück für Stück wurde es unser Zuhause."],
   wellness: ["Ein Wochenende nur für uns zwei.", "Kein Bohrer, kein Karton, einfach Ruhe."],
   herz:     ["Und dann die schönste Nachricht des Jahres:", "Bärli ist unterwegs!"],
-  ruegen:   ["Im Sommer mit dem Cabrio über Rügen.", "Nur du und ich. Und Bärli war schon dabei."],
+  ruegen:   ["Im Sommer mit dem Cabrio über Rügen.", "Nur du und ich (auch wenn Bärli eigentlich schon dabei war)."],
   berge:    ["Im Herbst zog es uns in die Berge.", "Paul hatte die beste Aussicht."],
   advent:   ["Vierundzwanzig kleine Überraschungen für Paul.", "Und in jeder steckt so viel Liebe von dir."],
-  baby:     ["Das Bettchen steht, das Mobile dreht sich.", "Jetzt fehlt nur noch Bärli."],
+  baby:     ["Das Zimmer ist gestrichen und der Trofast eingeräumt.", "Jetzt fehlt nur noch Bärli."],
   fest:     ["Heute feiern wir Weihnachten.", "Noch zu dritt und doch schon zu viert."],
   schluss:  ["Ich bin sehr froh, dich an meiner Seite zu wissen und alle Abenteuer mit dir gemeinsam erleben zu dürfen.", "Frohe Weihnachten!"]
 };
@@ -258,16 +258,18 @@ const SZ=[
   push(296,G);L([-26,0,-26,-26,26,-26,26,0]);L([-30,-26,30,-26,30,-35,-30,-35,-30,-26]);L([0,0,0,-35],{c:RED,w:3});C([0,-35,-15,-50,-17,-36,0,-35,15,-50,17,-36,0,-35],{c:RED});pop();
   return[h[0],h[1],.7]}},
 
-{k:"baby",d:5.6,alt:"Das Babybett steht bereit, darüber dreht sich ein Mobile",z(t){
+{k:"baby",d:5.6,alt:"Papa streicht das Kinderzimmer, Paul setzt seinen Teddy auf das eingeräumte Trofast-Regal",z(t){
   boden();C([14,64,90,84,180,88,270,82,346,62],{w:1.8});
   for(let i=0;i<5;i++){const x=48+i*66,y=66+18*sin((x-14)/332*PI),k=p(t,.5+i*.25,.9+i*.25);if(k<.05)continue;free=true;push(x,y,k,.06*sin(t*1.7+i));
     if(i%2){L([-7,0,-10,26,-1,26,0,10,3,26,11,26,7,0,-7,0],{w:1.9})}else{const q=[[-7,0],[-16,7],[-12,14],[-9,11],[-9,25],[-3,31],[3,31],[9,25],[9,11],[12,14],[16,7],[7,0],[-7,0]];stroke(straight(q),{w:1.9});if(i==2)hatch(q,5)}pop();free=false}
-  const ar=p(t,1.4,2.4),mo=t*.9;
-  mann({x:312,y:G-4,d:-1,b:[mix(18,36,ar),mix(-48,-108,ar)],a:[-15,-50],l:4});
-  if(ar>.4){free=true;const mx=262,my=226-6;L([mx,my-22,mx,my-4],{w:1.6,a:ar});const el=ell(mx,my,34,6);stroke(el,{w:1.8,a:ar});for(let i=0;i<4;i++){const a=mo+i*PI/2,x=mx+34*cos(a),y=my+6*sin(a);L([x,y,x,y+13],{w:1.3,a:ar});if(i%2)stern(x,y+19,7*ar,0,i==1);else C([x+3,y+13,x-5,y+17,x-3,y+25,x+5,y+26,x+1,y+20,x+3,y+13],{w:1.7,a:ar})}free=false}
-  L([214,332,214,262]);L([310,332,310,262]);L([210,274,314,274]);L([210,318,314,318]);for(let i=1;i<8;i++)L([214+i*12,275,214+i*12,317],{w:1.5});C([222,317,240,308,262,310,290,307,304,316],{w:1.5});
-  O(214,258,4);O(310,258,4);
-  const g=p(t,2.2,3.4),ab=p(t,3.5,4),px=mix(150,190,g),by=mix(G-52,298,ab),bx=mix(px+13,240,ab)-0;
+  const ma=p(t,.9,3.2),wx=mix(196,346,ma),fe=p(t,3.2,3.7),ro=mix(158+32*sin(t*7.5),300,fe);
+  if(ma>0){free=true;hatch([[186,122],[wx,120],[wx-3,204],[186,206]],7,-1.15,{w:2.1,a:.6});free=false}
+  const mx=mix(212,330,ma),hx=mix(14,8,fe),hy=mix(-88,-52,fe),rx=mix(wx-8,339,fe);
+  mann({x:mx,y:G,ph:t*7,w:.6*p(t,.9,1.2)*(1-p(t,2.9,3.2)),b:[hx,hy],a:[-17,mix(-48,-52,fe)],l:mix(4,-3,fe),oh:t>4});
+  L([mx+hx,G+hy+6,mix(rx,mx+hx+4,.35),mix(ro,G+hy,.4),rx,ro+7]);const rl=[[rx-13,ro-4],[rx+13,ro-4],[rx+13,ro+6],[rx-13,ro+6],[rx-13,ro-4]];erase(rl);stroke(straight(rl));if(fe<1)hatch(rl,4,-1.1);
+  const tr=[[200,G],[200,287],[237,287],[237,254],[274,254],[274,221],[311,221],[311,G],[200,G]];erase(tr);stroke(straight(tr),{w:2.7});L([237,287,237,G]);L([274,254,274,G]);
+  let bn=0;for(let c=0;c<3;c++)for(let q=0;q<=c;q++){const k=p(t,.9+bn*.36,1.3+bn*.36),x=200+c*37,y=G-41-q*33+(1-k)*-9;if(k>.05){free=true;L([x+4,y+4,x+33,y+4,x+30,y+27,x+7,y+27,x+4,y+4],{w:1.9,a:k});L([x+14,y+10,x+23,y+10],{w:1.6,a:k});if((bn%3)==1||bn==5)hatch([[x+6,y+13],[x+31,y+13],[x+29,y+26],[x+8,y+26]],4.5,-.7,{w:1.4,a:k});free=false}bn++}
+  const g=p(t,2.2,3.4),ab=p(t,3.5,4),px=mix(138,176,g),by=mix(G-52,277,ab),bx=mix(px+13,218,ab);
   paul({x:px,y:G,ph:t*10,w:(1-p(t,3.2,3.5))*p(t,2.1,2.4),b:[mix(13,20,ab),mix(-48,-50,ab)],a:[-13,-26],j:4*sin(ab*PI),oh:t>4});
   push(bx,by-34*sin(ab*PI),1,.2*sin(ab*PI));O(0,2,7,8);O(0,-10,6);dot(-2,-11,1.1);dot(2,-11,1.1);O(-5,-15,2.4);O(5,-15,2.4);C([-3,-1,0,1,3,-1],{c:RED});pop();
   const ki=t>4.2?Math.max(0,sin((t-4.2)*8))*(1-p(t,5,5.6)):0;
